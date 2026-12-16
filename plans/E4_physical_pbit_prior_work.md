@@ -7,7 +7,7 @@
 - **Nikhar, Kannan, Aadit, Chowdhury, Camsari「All-to-all reconfigurability with sparse and higher-order Ising machines」Nature Communications 15, 8977 (2024)**（arXiv 2312.08748 の査読版）
   - FPGA（Xilinx Alveo U250）でp-bitの機械。3-XORSAT（論理の問題）を、2つ組の結合と **3つ組の結合（高次）** の両方で解く。
   - 谷にはまる対策は **温度の違う連鎖を並べてときどき入れ替える（適応的パラレルテンパリング）**。「入れ替えがあれば永久にははまらない」。
-  - 速さ：1回全部揺らすのに66.67ナノ秒。一番速いGPUの貪欲法には「まだ及ばない」と本人たちが書いている。磁石の素子（sMTJ）なら1ナノ秒・100万個の見積もり。
+  - 速さ：1回全部揺らすのに66.67ナノ秒。最も速いGPUの貪欲法には「まだ及ばない」と本人たちが書いている。磁石の素子（sMTJ）なら1ナノ秒・100万個の見積もり。
   - → E4のネットワーク（3つ組のルール）は、この機械の形にそのまま乗る。違い：解いているのは論理パズルで、AIの記憶の検証ではない。
 - Aadit, Çamsarı ほか 2026（arXiv 2606.25313）：FPGA18基で100万p-bit。
 

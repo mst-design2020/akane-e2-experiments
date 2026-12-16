@@ -2,16 +2,16 @@
 
 きっかけ：E8n の正しい答えへの「いいえ」82のうち55は点数ほぼ0。中身は「連鎖の途切れ」48と「主辞名詞がない（One who …）」4が大半（E14_count_gaps.md）。
 
-## 1. 辞書から上下関係を取る昔の研究（一番近い）
-- **Chodorow, Byrd, Heidorn 1985**（ACL）：Webster's の説明文から主辞を取り、分類の木を作る。名詞4万、主辞の正しさ約98%。「one・kind・class・group …＋of」は**中身のない頭（empty head）**として of の後ろを読み直す。→ E8n の「One who …」問題は40年前から知られている。ただし彼らは語の一覧で処理している（この研究の決まりでは使えない）。
+## 1. 辞書から上下関係を取る昔の研究（最も近い）
+- **Chodorow, Byrd, Heidorn 1985**（ACL）：Webster's の説明文から主辞を取り、分類の木を作る。名詞4万、主辞の正しさ約98%。「one・kind・class・group …＋of」は**中身のない頭（empty head）**として of の後ろを読み直す。→ E8n の「One who …」問題は40年前から知られている。ただし彼らは語の一覧で処理している（この研究の判定基準では使えない）。
 - **Guthrie, Slator, Wilks, Bruce 1990**（COLING）「Is There Content in Empty Heads?」：本当に空なのは one・any・kind・type だけ、集まりの語（group など）は中身がある、と分け直した。LDOCE の分野コードで主辞の意味を選ぶ。
-- **Véronis & Ide 1991**（EACL）：**一番近い**。1つの辞書だけだと上下関係の誤り55〜70%（抜けた上位語・切れたつながりを含む）、**5つの辞書を合わせると約6%**。「別の資料を足して抜けを埋める」はここで既に示されている。ただし台所用品100語・人手の評価。
-- **Nazar ほか 2021**（J. Intelligent Systems）：分類の木を剪定し、名詞ごとに一番上までの連鎖を作り直す（brie→cheese→food→…）。コーパスと小さな上位の骨組みを使う混合法。作り直しの F1 約0.83（英0.76）（要約から、全文未確認）。
+- **Véronis & Ide 1991**（EACL）：**最も近い**。1つの辞書だけだと上下関係の誤り55〜70%（抜けた上位語・切れたつながりを含む）、**5つの辞書を合わせると約6%**。「別の資料を足して抜けを埋める」はここで既に示されている。ただし台所用品100語・人手の評価。
+- **Nazar ほか 2021**（J. Intelligent Systems）：分類の木を剪定し、名詞ごとに最も上までの連鎖を作り直す（brie→cheese→food→…）。コーパスと小さな上位の骨組みを使う混合法。作り直しの F1 約0.83（英0.76）（要約から、全文未確認）。
 
 ## 2. 文の山から「AはBの一種」を取る
 - **Hearst 1992 / Roller ほか 2018**（ACL、Hearst Patterns Revisited）：型（"X such as Y" など）で大きな文の山から取ると精度は高いが抜けが多い。抜けは埋め込みで補う。
 - **WebIsA（Seitner ほか 2016）/ WebIsALOD（Hertling & Paulheim 2017）**：Common Crawl から58の型で4億組。WordNet から作っていない。ただし無作為500組で正しいのは7.4%と雑音が多く、大きすぎる → 今回は使わない（言えないことに書く）。
-- **GenericsKB（Bhakthavatsalam ほか 2020）**：一般的な文。全部の版（generics_kb、343万文）と Best（102万文、うち24.6万文は **WordNet・ConceptNet から合成**）。→ Best は答え漏れなので使わない。全部の版は E10-2・E10-3 で使った物。source 欄で出どころを数えて記録する。
+- **GenericsKB（Bhakthavatsalam ほか 2020）**：一般的な文。全部の版（generics_kb、343万文）と Best（102万文、うち24.6万文は **WordNet・ConceptNet から合成**）。→ Best は答え漏れなので使わない。全部の版は E10-2・E10-3 で使ったもの。source 欄で出どころを数えて記録する。
 
 ## 3. 言語モデルに上位語を言わせる
 - **Jain & Espinosa-Anke 2022**（arXiv 2202.04876）：BERT・GPT-2 に "X is a type of Y" で上位語を選ばせて木を作る（学習なし）。辺の F1 は25〜38と低い。

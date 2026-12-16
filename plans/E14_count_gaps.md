@@ -3,8 +3,8 @@
 材料：E8n 方法D の1,000問（700＋300）、最も強い経路の掛け算、常識の判定（Claude）。コード analysis/e14/count_gaps.py → rows_D.json。
 
 - 正しい答えへの「いいえ」82（700で52、300で30）。うち点数がほぼ0（<0.05）が55。
-- 55の分類：living thing 25・mammal 12・animal 3＝40が「人や動物→生き物」。残り15はばらばら。
-- 55がなぜ止まるか（決まりで分けた）：
+- 55の分類：living thing 25・mammal 12・animal 3＝40が「人や動物→生きもの」。残り15はばらばら。
+- 55がなぜ止まるか（判定基準で分けた）：
   - 連鎖が途中で途切れ 48（例 granddaughter→child→descendant→progeny で止まる、bodybuilder→person→individual→human で止まる）
   - 対象語の説明文に主辞名詞がない 4（zoologist "One who studies or practices zoology." など）
   - 辞書に無い 2、その他 1

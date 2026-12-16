@@ -10,13 +10,13 @@ E14-2 v2 は記事の最初の1文だけを使い、W1 0.063 対 N3 0.063 で有
 ## やり方（E14-2 v2 と同じ所は変えない）
 - 資料：E14-2 v2 で取った冒頭の段落（ドライブ E142v2_wiki）。Wikipedia には新しく出てきた語だけ聞く（v2 と同じ取り方、E143_wiki に足す）。
 - 文：段落の文を前から10文まで（spaCy で区切る）。
-- 主語：その語（見出し形・そのまま）。代名詞の主語（品詞 PRON）は、記事の見出しが w と同じ語の時だけ認める。転送先の別の語の記事（例 inventor→Invention、criminal→Crime）では代名詞を使わない、見出しの語も主語にしない。手書きの語の一覧なし。
-- 上位語の候補：文の中のほかの名詞句の主辞（E14 と同じ subject_parents）。判定は Gemma（"Does this sentence say that a X is a kind of Y?" の「はい」の強さ、E14-1/E14-2 と同じ）。1語の中で一番強い（文, 上位語）を1つ補完する。
+- 主語：その語（見出し形・そのまま）。代名詞の主語（品詞 PRON）は、記事の見出しが w と同じ語の時だけ認める。転送先の別の語の記事（例 inventor→Invention、criminal→Crime）では代名詞を使わない、見出しの語も主語にしない。手作業の単語リストなし。
+- 上位語の候補：文の中のほかの名詞句の主辞（E14 と同じ subject_parents）。判定は Gemma（"Does this sentence say that a X is a kind of Y?" の「はい」の強さ、E14-1/E14-2 と同じ）。1語の中で最も強い（文, 上位語）を1つ補完する。
 - 連鎖・意味選び・到達・6ホップは E14-2 と同じ。
 - 手元の試し（spaCy だけ）：候補のある語 最初の1文 1,100 → 段落全部 1,275、文 5,573。
 
-## 比べ（流す前に固定、E14-2 と同じ決まり）
-- 主：W1（補完は1つの経路で1回まで）対 N3（E8n と同じ3ホップ）、E8 の 700問と新しい 300問。両方で「差あり」（5回の勾配ブースティング木で、決めた差＝E14-2 と同じ e142_compare.py の決まり）なら「段落全部を見ると効く」。
+## 比べ（流す前に固定、E14-2 と同じ判定基準）
+- 主：W1（補完は1つの経路で1回まで）対 N3（E8n と同じ3ホップ）、E8 の 700問と新しい 300問。両方で「差あり」（5回の勾配ブースティング木で、決めた差＝E14-2 と同じ e142_compare.py の判定基準）なら「段落全部を見ると効く」。
 - 副：W1（E14-3）対 W1（E14-2 v2、最初の1文）、W（回数制限なし）、Gemini 評価。
 - 数え：正しい「いいえ」52（700）・30（300）のうち埋まった数、新しい間違った「はい」、失った正しい「はい」。
 - 読む：W1 で新しく「はい」になった経路を最大50本（drift）。
@@ -29,5 +29,5 @@ E14-2 v2 は記事の最初の1文だけを使い、W1 0.063 対 N3 0.063 で有
 - 主 W1 対 N3：700 0.067 対 0.063（差 −0.004、幅 −0.015〜0.008、有意差なし）、300 0.049 対 0.056（有意差なし）。フラグ False。
 - 副：W＝0.069、W1 対 N6 有意差なし、Gemini 0.073 対 0.074 有意差なし。E14-2 v2（最初の1文）の W1 0.063／0.050 とほぼ同じ。
 - 数え（700）：正しい「いいえ」52中 14 が埋まった（v2 は 12）、新しい間違い 4、失った正しい「はい」0。300：30中 11。
-- 残った 38 の見込み（e143_diag.py、事後）：①連鎖は person・human・mammal・organism まで着いているのに、最後の「分類に到達する」1ホップ（例 mammal ⇒ living thing、person ⇒ worker）で NLI が低い（living thing 18件の多く）②補完の上位語の選び違い（mathematician→work、paleontologist→means、psychologist→testing、flea→order、caribou→specie）③正解そのものが微妙（athlete→worker、alcoholic→drink、crustacean→food）。資料の量（1文→段落）は効き目の大きな所ではない。
+- 残った 38 の見込み（e143_diag.py、事後）：①連鎖は person・human・mammal・organism まで着いているのに、最後の「分類に到達する」1ホップ（例 mammal ⇒ living thing、person ⇒ worker）で NLI が低い（living thing 18件の多く）②補完の上位語の選び違い（mathematician→work、paleontologist→means、psychologist→testing、flea→order、caribou→specie）③正解そのものが微妙（athlete→worker、alcoholic→drink、crustacean→food）。資料の量（1文→段落）は効果の大きな所ではない。
 - 注意：同じ 1,000 問で E14・E14-1・E14-2・E14-3 と4回試した。どれも有意差なしか悪いので、後から選んだ偶然が優位はない。

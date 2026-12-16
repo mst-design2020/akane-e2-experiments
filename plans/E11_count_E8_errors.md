@@ -1,6 +1,6 @@
 # 数え：E8の間違いは繰り返すか、形でぶつかるか（2026-11-12、作る前の検証）
 
-材料：E8n（一覧なし版）の結果 E8n_results.json（ドライブ E8n_results/）、方法D（Gemmaが途中の意味を選ぶ）、最も強い経路の掛け算（⑥D）。
+材料：E8n（リストなし版）の結果 E8n_results.json（ドライブ E8n_results/）、方法D（Gemmaが途中の意味を選ぶ）、最も強い経路の掛け算（⑥D）。
 問題 1,000（700＋300）、正解は常識の判定（Claude、mine≥1）。「はい」＝掛け算 > 0.5。コード count1.py（e8n_analyze の Item をそのまま使う）。
 
 ## 全体
@@ -13,10 +13,10 @@
 - → 「同じ語義の誤りが何百も繰り返す」形ではなかった（この1,000問の範囲で）。
 
 ## 2. 0ホップの間違い40の中身（Claudeが読んで大まかに分けた）
-- 対象語の珍しい意味（約15）：greenhouse＝公衆トイレ→device、jeep＝買い物カート→container、critter＝小さな機関車→equipment、ship＝香の入れ物→tool など。E8は対象語そのものの意味は選ばず、全部の意味から経路を探すため。
+- 対象語の珍しい意味（約15）：greenhouse＝公衆トイレ→device、jeep＝買いものカート→container、critter＝小さな機関車→equipment、ship＝香の入れもの→tool など。E8は対象語そのものの意味は選ばず、全部の意味から経路を探すため。
 - 分類の境目があいまい（約15）：barbell→tool、carbine→equipment、ski→device、timepiece→tool など（経路具・装置・設備の境目）。
 - NLIのはっきりした間違い（約10）：aviator→man-made object、manatee→food、vermouth→plant、clarion→metal など。
-- 正解の側が怪しい物もある（moa→animal は常識では正しいはず）。
+- 正解の側が怪しいものもある（moa→animal は常識では正しいはず）。
 
 ## 3. 形でぶつかるか（ループで見る） → 見分けに使えない
 - 方法Dの全部のつながりを語のネットワークにすると、2,198語・3,325本、ループの中の語81（thing・object・unit・act・body…の14語の大きなループなど、意味の広い語）。
