@@ -1,5 +1,5 @@
 """E9-1 のまとめ（PLAN_E9-1.md の決まり）。主な採点：確かめが入った物の、まだ確かめていない物の主張。
-主な比べ：D 対 C・Csubのよい方、net 2/5/10% で差0.02以上が5回中4回以上 → その条件で網が上。3条件中2つ以上で「網の勝ちが残った」。"""
+主な比べ：D 対 C・Csubのよい方、net 2/5/10% で差0.02以上が5回中4回以上 → その条件でネットワークが上。3条件中2つ以上で「ネットワークの勝ちが残った」。"""
 import json, collections, os, numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
 R = json.load(open(os.path.join(H, '..', '..', 'results', 'E9', 'E91_results.json')))['results']

@@ -1,4 +1,4 @@
-"""E16-1：網を揺らして「知らない」「矛盾」を読む。計画 PLAN_E16-1.md。
+"""E16-1：ネットワークを揺らして「知らない」「矛盾」を読む。計画 PLAN_E16-1.md。
 python3 e161.py ../../e4/e42_data.json ../../e4/E42_gemma-2-2b-it.json ../../e4/relabel/sample_labeled.json out.json
 手書きの語の一覧はない（分類の木と両立しない組は e42_data から）。"""
 import json, sys, time, os

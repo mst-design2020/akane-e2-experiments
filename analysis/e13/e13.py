@@ -1,4 +1,4 @@
-"""E13：正解なしで、食い違う手がかり（①⑩⑪g⑫⑪n）をまとめる。多数決・平均・Dawid–Skene・網（分類の決まり入り BP）・p-bit のまね。
+"""E13：正解なしで、食い違う手がかり（①⑩⑪g⑫⑪n）をまとめる。多数決・平均・Dawid–Skene・ネットワーク（分類の決まり入り BP）・p-bit のまね。
 python3 e13.py out.json   （データは data/E10・data/E4-2_answers_gemma-2-2b-it.json・results/E10 の既存ファイル。計画 plans/E13_combine_without_labels.md、結果の前に固定）"""
 import json, sys, os, gzip
 import numpy as np
@@ -80,7 +80,7 @@ def dawid_skene(L, iters=50):
 
 
 def net(field, data, w, how="bp", seed=0):
-    """物ごとに分類の網。field＝各主張の場（ロジット）。決まり C⊂D を破る（C=1,D=0）と罰 w。"""
+    """物ごとに分類のネットワーク。field＝各主張の場（ロジット）。決まり C⊂D を破る（C=1,D=0）と罰 w。"""
     out = sig(field).copy()
     ents = np.array(data["ents"]); cls = np.array(data["cls"]); sub = data["sub"]
     rng = np.random.default_rng(seed)
@@ -161,11 +161,11 @@ def run(tag, data):
     out["R1_picks"] = picks; out["R1_cs_mean"] = round(float(np.mean([out["cs"][f"S_{s}"] for s in picks])), 4)
     J = {}
     if "M4_net" in P:
-        J["主1 網 対 平均"] = judge(P["M4_net"][m], P["M1_mean"][m], yc, em, 1)
-        J["主1 網 対 多数決"] = judge(P["M4_net"][m], P["M2_major"][m], yc, em, 2)
-        J["副 網 対 DS（決まりの効き目）"] = judge(P["M4_net"][m], P["M3_DS"][m], yc, em, 3)
-        J["副 網(平均から) 対 平均"] = judge(P["M4b_net_mean"][m], P["M1_mean"][m], yc, em, 4)
-        J["主3 網 対 R1（20問で選ぶ、くじごと）"] = [judge(P["M4_net"][m], P[f"S_{s}"][m], yc, em, 5 + k) for k, s in enumerate(picks)]
+        J["主1 ネットワーク 対 平均"] = judge(P["M4_net"][m], P["M1_mean"][m], yc, em, 1)
+        J["主1 ネットワーク 対 多数決"] = judge(P["M4_net"][m], P["M2_major"][m], yc, em, 2)
+        J["副 ネットワーク 対 DS（決まりの効き目）"] = judge(P["M4_net"][m], P["M3_DS"][m], yc, em, 3)
+        J["副 ネットワーク(平均から) 対 平均"] = judge(P["M4b_net_mean"][m], P["M1_mean"][m], yc, em, 4)
+        J["主3 ネットワーク 対 R1（20問で選ぶ、くじごと）"] = [judge(P["M4_net"][m], P[f"S_{s}"][m], yc, em, 5 + k) for k, s in enumerate(picks)]
         J["参考 p-bitのまね 対 BP"] = judge(P["ref_pbit_gibbs"][m], P["M4_net"][m], yc, em, 11)
     J["主2 DS 対 多数決"] = judge(P["M3_DS"][m], P["M2_major"][m], yc, em, 12)
     J["参考 平均 対 ①"] = judge(P["M1_mean"][m], P["S_A"][m], yc, em, 14)
@@ -176,12 +176,12 @@ def run(tag, data):
 def main(out_p):
     R = {"K": run("K", load_K()), "P": run("P", load_P())}
     K = R["K"]["judge"]; Pj = R["P"]["judge"]
-    main1 = K["主1 網 対 平均"]["差あり（aが良い）"] and K["主1 網 対 多数決"]["差あり（aが良い）"]
-    main3_lose = sum(j["差あり（bが良い）"] for j in K["主3 網 対 R1（20問で選ぶ、くじごと）"]) >= 3
-    R["flags"] = {"主1 正解なしなら網に出番がある": bool(main1),
+    main1 = K["主1 ネットワーク 対 平均"]["差あり（aが良い）"] and K["主1 ネットワーク 対 多数決"]["差あり（aが良い）"]
+    main3_lose = sum(j["差あり（bが良い）"] for j in K["主3 ネットワーク 対 R1（20問で選ぶ、くじごと）"]) >= 3
+    R["flags"] = {"主1 正解なしならネットワークに出番がある": bool(main1),
                   "主2 DSが効く（K）": K["主2 DS 対 多数決"]["差あり（aが良い）"], "主2 DSが効く（P）": Pj["主2 DS 対 多数決"]["差あり（aが良い）"],
                   "主3 20問で選ぶ方に負ける（5回中3回以上）": bool(main3_lose),
-                  "結論": ("網の役目は終わり" if not main1 else ("正解が本当に0の時だけの小さな役目" if main3_lose else "正解なしでは網に出番がある"))}
+                  "結論": ("ネットワークの役目は終わり" if not main1 else ("正解が本当に0の時だけの小さな役目" if main3_lose else "正解なしではネットワークに出番がある"))}
     json.dump(R, open(out_p, "w"), ensure_ascii=False, indent=1)
     print(json.dumps(R, ensure_ascii=False, indent=1))
 

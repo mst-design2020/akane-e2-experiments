@@ -11,7 +11,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.806,
     -0.878,
@@ -38,7 +38,7 @@
   },
   "aurc_common_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.196,
     -0.224,
@@ -69,7 +69,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.327,
     -0.404,
@@ -96,7 +96,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.836,
     -0.834,
@@ -181,7 +181,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.921,
     -0.827,
@@ -208,7 +208,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.911,
     -0.8,
@@ -293,7 +293,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.751,
     -0.751,
@@ -320,7 +320,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.754,
     -0.758,
@@ -405,7 +405,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.893,
     -0.372,
@@ -432,7 +432,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.946,
     -0.469,
@@ -517,7 +517,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.83,
     -0.72,
@@ -544,7 +544,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.842,
     -0.739,
@@ -629,7 +629,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -1.104,
     -0.678,
@@ -656,7 +656,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.912,
     -0.729,
@@ -710,7 +710,7 @@
   },
   "aurc_common_main_judge": {
    "best_learner": "C",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.322,
     -0.264,
@@ -741,7 +741,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -1.035,
     -0.57,
@@ -768,7 +768,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -1.019,
     -0.59,
@@ -795,7 +795,7 @@
   },
   "aurc_common_all_judge": {
    "best_learner": "C",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.493,
     -0.243,
@@ -822,7 +822,7 @@
   },
   "aurc_common_main_judge": {
    "best_learner": "C",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.497,
     -0.251,
@@ -853,7 +853,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.825,
     -0.677,
@@ -880,7 +880,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.82,
     -0.711,
@@ -907,7 +907,7 @@
   },
   "aurc_common_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.246,
     -0.307,
@@ -934,7 +934,7 @@
   },
   "aurc_common_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.25,
     -0.342,
@@ -965,7 +965,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -1.189,
     -0.596,
@@ -992,7 +992,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -1.037,
     -0.666,
@@ -1019,7 +1019,7 @@
   },
   "aurc_common_all_judge": {
    "best_learner": "C",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.384,
     -0.308,
@@ -1046,7 +1046,7 @@
   },
   "aurc_common_main_judge": {
    "best_learner": "C",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.538,
     -0.407,
@@ -1077,7 +1077,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "C",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.598,
     -0.586,
@@ -1085,7 +1085,7 @@
     -0.665,
     -0.603
    ],
-   "Fpp_vs_Cpp": "網が上",
+   "Fpp_vs_Cpp": "ネットワークが上",
    "Fpp_rel": [
     0.174,
     0.286,
@@ -1104,7 +1104,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "C",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.563,
     -0.564,
@@ -1112,7 +1112,7 @@
     -0.624,
     -0.566
    ],
-   "Fpp_vs_Cpp": "網が上",
+   "Fpp_vs_Cpp": "ネットワークが上",
    "Fpp_rel": [
     0.166,
     0.268,
@@ -1131,7 +1131,7 @@
   },
   "aurc_common_all_judge": {
    "best_learner": "C",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.553,
     -0.297,
@@ -1158,7 +1158,7 @@
   },
   "aurc_common_main_judge": {
    "best_learner": "C",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.547,
     -0.312,
@@ -1189,7 +1189,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.552,
     -0.697,
@@ -1216,7 +1216,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.556,
     -0.688,
@@ -1243,7 +1243,7 @@
   },
   "aurc_common_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.202,
     -0.308,
@@ -1270,7 +1270,7 @@
   },
   "aurc_common_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.211,
     -0.3,
@@ -1301,7 +1301,7 @@
   },
   "aurc_main_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -2.002,
     -0.85,
@@ -1328,7 +1328,7 @@
   },
   "aurc_all_judge": {
    "best_learner": "Cpp",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -1.705,
     -0.862,
@@ -1355,7 +1355,7 @@
   },
   "aurc_common_all_judge": {
    "best_learner": "C",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.475,
     -0.478,
@@ -1382,7 +1382,7 @@
   },
   "aurc_common_main_judge": {
    "best_learner": "C",
-   "D_vs_best": "網が下",
+   "D_vs_best": "ネットワークが下",
    "D_rel": [
     -0.533,
     -0.507,
@@ -1403,6 +1403,6 @@
  },
  "_verdict": {
   "net_wins_of_3": 1,
-  "result": "網の勝ちは残らず"
+  "result": "ネットワークの勝ちは残らず"
  }
 }

@@ -10,7 +10,7 @@ for key, rs in sorted(g.items()):
     a = {m: np.array([r[m]['aurc'] for r in rs]) for m in M}
     bestsimple = min(['B', 'B2', 'C'], key=lambda m: a[m].mean())
     dD = a[bestsimple] - a['D']; dF = a['C'] - a['F']
-    verdict = lambda d: ('網が上' if (d >= 0.02).sum() >= 4 else '網が下' if (d <= -0.02).sum() >= 4 else '同着')
+    verdict = lambda d: ('ネットワークが上' if (d >= 0.02).sum() >= 4 else 'ネットワークが下' if (d <= -0.02).sum() >= 4 else '同着')
     row = {m: round(float(a[m].mean()), 4) for m in M}
     row.update(best_simple=bestsimple, D_vs_best=round(float(dD.mean()), 4), D_verdict=verdict(dD),
                F_vs_C=round(float(dF.mean()), 4), F_wins=int((dF > 0).sum()), F_verdict=verdict(dF),

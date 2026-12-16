@@ -1,4 +1,4 @@
-"""E4-2：候補選び → 学習した網 と比べ。計画: PLAN_E4-2.md（固定）。
+"""E4-2：候補選び → 学習したネットワーク と比べ。計画: PLAN_E4-2.md（固定）。
 使い方: python3 e42.py e42_data.json <答えのjson|MOCK> <出力json>
 """
 import json, sys, time, itertools, os
@@ -37,7 +37,7 @@ def build(D, logit):
         cand = true + [G, H] + ([rng.choice(easy)] if easy else [])
         sel[w] = cand
         ftype[w] = {G: "G", H: "H", **({cand[-1]: "E"} if easy else {})}
-    # 網
+    # ネットワーク
     var, vmap = [], {}
     def V(key):
         if key not in vmap:
@@ -64,7 +64,7 @@ def build(D, logit):
     return np.array(var), factors, ent_x, xtype
 
 
-# ---------- 重みがルールごとに違う網 ----------
+# ---------- 重みがルールごとに違うネットワーク ----------
 class WNet(e41.Net):
     def bp(self, u, Wf, damp=0.5, maxit=500, tol=1e-6, frozen=None):
         fi, si, vi, bi = self.fi, self.si, self.vi, self.bi
@@ -134,7 +134,7 @@ class WNet(e41.Net):
 
 
 def small_copy(factors, ent_x):
-    """物ごとの小さな網（分類どうしの主張を物ごとに写す）。戻り値: ルール一覧, 写し→元, 物の主張→写し"""
+    """物ごとの小さなネットワーク（分類どうしの主張を物ごとに写す）。戻り値: ルール一覧, 写し→元, 物の主張→写し"""
     ent_of = {i: w for w, ids in ent_x.items() for i in ids}
     new_id, src, facs = {}, [], []
     def N(w, i):
@@ -195,7 +195,7 @@ def main():
     feat[:, 5] = cs / np.maximum(cc, 1)
     feat3 = np.hstack([feat, SC[:, :2]])
     t0 = time.time(); out = dict(splits=[])
-    print("網", n, "主張", len(factors), "ルール", time.time() - t0, flush=True)
+    print("ネットワーク", n, "主張", len(factors), "ルール", time.time() - t0, flush=True)
     grid = {}
     for sp in SPLITS:
         r = np.random.default_rng(1000 + sp)

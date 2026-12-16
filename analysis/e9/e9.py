@@ -1,5 +1,5 @@
-"""E9：確かめる数に上限がある時、網は少ない確かめで多くを直せるか。計画: PLAN_E9.md
-データは E4-2 と同じ（Gemma 2B、8万問、候補選び・網も e42.build と同じ）。
+"""E9：確かめる数に上限がある時、ネットワークは少ない確かめで多くを直せるか。計画: PLAN_E9.md
+データは E4-2 と同じ（Gemma 2B、8万問、候補選び・ネットワークも e42.build と同じ）。
 使い方: python3 e9.py [quick]  → E9_results.json
 """
 import json, sys, time, os, itertools
@@ -28,7 +28,7 @@ NOISES = {'e6': dict(T=0.26, G=0.11, H=0.01, E=0.01), 'zero': dict(T=0, G=0, H=0
           'u20': dict(T=0.2, G=0.2, H=0.2, E=0.2)}
 SPLITS = [0, 1, 2, 3, 4]
 KS = [0.5, 1.0, 2.0, 4.0, 8.0]          # B・B2 のルールの強さ（調整用の物で選ぶ）
-WMUL = [0.5, 1.0, 2.0, 4.0]             # D・F の網の強さの倍率（調整用の物で選ぶ）
+WMUL = [0.5, 1.0, 2.0, 4.0]             # D・F のネットワークの強さの倍率（調整用の物で選ぶ）
 LCHK = np.log(0.9 / 0.1)                # 確かめた答えの強さ（確かめ役を9割信じる。どの方法も同じ）
 
 t0 = time.time()
@@ -80,7 +80,7 @@ s_ent = np.array([s['ent'] for s in S])
 # ---- ルールの差し込み口（1歩・繰り返し用） ----
 fi, si, vi, bi = big.fi, big.si, big.vi, big.bi
 sgn = np.where(bi == 1, -1.0, 1.0)      # 他が全部悪い側なら、この口を悪い側から押し出す向き
-print('網', n, '主張', len(factors), 'ルール', 'x', len(xs), round(time.time() - t0), 's', flush=True)
+print('ネットワーク', n, '主張', len(factors), 'ルール', 'x', len(xs), round(time.time() - t0), 's', flush=True)
 
 
 def push(P):
@@ -250,25 +250,25 @@ for sp in SPL:
                         P['Cp_sub'] = np.where(hm, sig(lrPs.decision_function(fP)), P['Cp'])
                         gbs = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, random_state=sp).fit(fP[mt & hm], y[mt & hm])
                         P['Cpp_sub'] = np.where(hm, gbs.predict_proba(fP)[:, 1], P['Cpp'])
-                # D：網（BP）。物の主張は λ・b（E4-2の学習）、分類どうしはGemmaのまま、確かめた所は固定
+                # D：ネットワーク（BP）。物の主張は λ・b（E4-2の学習）、分類どうしはGemmaのまま、確かめた所は固定
                 frozen = (kind != 'x') | checked
                 uD = lam * logit + b0; uD[kind != 'x'] = logit[kind != 'x']
                 uD[chk] = np.where(ans, LCHK, -LCHK)
                 candD = {m: run_bp(uD, m * Wf0, frozen) for m in WMUL}
                 bm = min(WMUL, key=lambda m: selective(candD[m][mt], y[mt])['aurc'])
                 P['D'] = candD[bm]; res['W_D'] = bm
-                # F：学習のあとの仕上げ（Cの答えを網に入れる）
+                # F：学習のあとの仕上げ（Cの答えをネットワークに入れる）
                 uF = zC.copy(); uF[kind != 'x'] = logit[kind != 'x']; uF[chk] = np.where(ans, LCHK, -LCHK)
                 candF = {m: run_bp(uF, m * Wf0, frozen) for m in WMUL}
                 bf = min(WMUL, key=lambda m: selective(candF[m][mt], y[mt])['aurc'])
                 P['F'] = candF[bf]; res['W_F'] = bf
-                if STRONG and 'Cpp' in P:   # F++：C++ の答えを網で仕上げ
+                if STRONG and 'Cpp' in P:   # F++：C++ の答えをネットワークで仕上げ
                     zG = np.log(np.clip(P['Cpp'], 1e-4, 1 - 1e-4) / np.clip(1 - P['Cpp'], 1e-4, 1))
                     uG = zG.copy(); uG[kind != 'x'] = logit[kind != 'x']; uG[chk] = np.where(ans, LCHK, -LCHK)
                     candG = {m: run_bp(uG, m * Wf0, frozen) for m in WMUL}
                     bg = min(WMUL, key=lambda m: selective(candG[m][mt], y[mt])['aurc'])
                     P['Fpp'] = candG[bg]; res['W_Fpp'] = bg
-                if zCp is not None:   # F+：C+ の答えを網で仕上げ
+                if zCp is not None:   # F+：C+ の答えをネットワークで仕上げ
                     uFp = zCp.copy(); uFp[kind != 'x'] = logit[kind != 'x']; uFp[chk] = np.where(ans, LCHK, -LCHK)
                     candFp = {m: run_bp(uFp, m * Wf0, frozen) for m in WMUL}
                     bfp = min(WMUL, key=lambda m: selective(candFp[m][mt], y[mt])['aurc'])

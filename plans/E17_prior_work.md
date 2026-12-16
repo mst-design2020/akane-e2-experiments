@@ -8,7 +8,7 @@
 → 主は HyperLex の名詞。人の平均点との順位の合い方（スピアマンの ρ）が普通の物差し。人どうしの一致は ρ 0.864（上限の目安）。
 
 ## 近い先行研究
-- **Yin & Roth 2018「Term Definitions Help Hypernymy Detection」**（*SEM）：WordNet の説明文を CNN で読んで一種かを当てる。BLESS 等で AP 0.5〜0.9。説明文を使う点は近いが、学習した小さな網で、生成AIの答えを確かめるのではない。HyperLex は使っていない。
+- **Yin & Roth 2018「Term Definitions Help Hypernymy Detection」**（*SEM）：WordNet の説明文を CNN で読んで一種かを当てる。BLESS 等で AP 0.5〜0.9。説明文を使う点は近いが、学習した小さなネットワークで、生成AIの答えを確かめるのではない。HyperLex は使っていない。
 - **Greco ほか 2024「Talking the Talk Does Not Entail Walking the Walk」**（EMNLP Findings）：7〜8B の生成AI（Gemma-7B、Llama 等）に動詞の「一種か」を聞く。WordNet の説明文を問いに足す版もある。HyperLex 動詞で F1 最大0.636。3B以下は試していない。名詞は試していない。
 - **HyperLex を学習で解く研究**：Pitarch ほか ACL 2023（RoBERTa を学習、ρ 0.79〜0.83）、Sun ほか ACL 2025（DeBERTa・Llama3-8B を学習、ρ 0.87〜0.90）、LEAR 0.686。どれも HyperLex の学習用の組で学習した数字で、学習なしで聞く今回とは比べられない（上の目安として書くだけ）。GPT-4o を学習なしで分類に使うと大きく落ちる例もある（Sun 2025 の関係分類）。
 - 古典：Vulić 2017 の論文に、学習なしの方法（単語ベクトルの近さ、WordNet の道の長さ等）の ρ が載っている（WordNet 由来の方法は、組の選び方が WordNet なので有利）。

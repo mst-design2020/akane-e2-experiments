@@ -52,7 +52,7 @@ else:
     json.dump(WKD, open(wkd_path, "w"), ensure_ascii=False)
 print("例 cat:", WKD.get("cat", [])[:2])
 """)
-md("## 2. 辞書をたどって網の材料を作る")
+md("## 2. 辞書をたどってネットワークの材料を作る")
 code("""
 import spacy
 nlp = spacy.load("en_core_web_sm", disable=["ner"])

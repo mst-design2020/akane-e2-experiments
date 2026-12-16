@@ -1,4 +1,4 @@
-"""E8n（一覧なし）の比べ。e8_analyze.py の写しで、方法B・打ち消しの網だけ外した。E8_DIR=公開リポジトリの analysis/e8。
+"""E8n（一覧なし）の比べ。e8_analyze.py の写しで、方法B・打ち消しのネットワークだけ外した。E8_DIR=公開リポジトリの analysis/e8。
 E8 の比べ。python3 e8_analyze.py E8_results.json out.json [drift_sample.json]
 正解：700個はE6と同じ（Claudeの常識判定が主、Geminiでも）。新しい300個は e8_new_items_labeled.json（Claudeの常識判定）。"""
 import json, sys, os, itertools, csv, numpy as np
@@ -55,7 +55,7 @@ class Item:
         return b[0], any(r[1] for r in rs), max(len(b[2]) - 1, 0), b[2]
 
     def bp(self, beta, b, eps, gamma, iters=40, damp=0.5):
-        """⑦/⑦' 網：点＝「この意味はCの一種」＋根（物の語そのもの）。つながり＝「子がCなら親もC」（強さ ε×段の確かさ、根→意味は ε）。
+        """⑦/⑦' ネットワーク：点＝「この意味はCの一種」＋根（物の語そのもの）。つながり＝「子がCなら親もC」（強さ ε×段の確かさ、根→意味は ε）。
         点の手がかり＝β×logit(着き)＋b −γ×（両立しない分類への着き）。輪のあるBP（全部同時に更新、半分ずつ）。"""
         n = len(self.nodes); R = n
         if not hasattr(self, "_E"):
@@ -146,7 +146,7 @@ def compute(items, L, ST, AR, CH, log=print):
 
 
 def add_gamma(o, pr):
-    """(β,b,ε) を決めたあと、γ を足した網の値を計算（まだなら）。"""
+    """(β,b,ε) を決めたあと、γ を足したネットワークの値を計算（まだなら）。"""
     for g in GAMMAS[1:]:
         if pr + (g,) not in o["bp"]:
             o["bp"][pr + (g,)] = np.array([x.bp(*pr, g) for x in o["its"]])

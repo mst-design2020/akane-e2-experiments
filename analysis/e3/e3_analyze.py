@@ -70,15 +70,15 @@ def m5_hard(it, drop=None):
     return 0.0
 
 def m5_softmin(it, drop=None):
-    """⑤' 網なしの簡単な式：候補の組ごとに部分の主張の確率の一番低いもの、その一番高い組"""
+    """⑤' ネットワークなしの簡単な式：候補の組ごとに部分の主張の確率の一番低いもの、その一番高い組"""
     best = 0.0
     for ai, fs in groups(it).items():
         best = max(best, min(fact_prob(dropp(v, drop)) for v in fs.values()))
     return best if groups(it) else 0.5
 
 def m6_net(it, drop=None):
-    """⑥ 網（因子グラフ）：隠れた点の候補の組 A、部分の主張 F（段落の判定が効く）、元の主張 C＝（Aの組の部分の主張が全部正しい）。
-    元の主張には段落ごとの直接の判定も効く。この網は小さいので、確率伝搬と同じ答えを厳密に出す（Aで場合分け）。
+    """⑥ ネットワーク（因子グラフ）：隠れた点の候補の組 A、部分の主張 F（段落の判定が効く）、元の主張 C＝（Aの組の部分の主張が全部正しい）。
+    元の主張には段落ごとの直接の判定も効く。このネットワークは小さいので、確率伝搬と同じ答えを厳密に出す（Aで場合分け）。
     P(C=1 | 部分) = Σ_a P(a) Π_f p_f(a)。ただし P(a) は、その組の「説明の部分の主張（#k is 〜）」の確からしさで重み直す。"""
     g = groups(it)
     if not g: return 0.5
@@ -146,8 +146,8 @@ def main(path, outp):
          "②矛盾を数える": [m2_count(it) for it in items],
          "④確率的に合わせる(DS)": [m4_ds(it)[0] for it in items],
          "⑤決まった論理": [m5_hard(it) for it in items],
-         "⑤'網なしの簡単な式": [m5_softmin(it) for it in items],
-         "⑥網": [m6_net(it) for it in items]}
+         "⑤'ネットワークなしの簡単な式": [m5_softmin(it) for it in items],
+         "⑥ネットワーク": [m6_net(it) for it in items]}
     # 5分割（記事数×正解でそろえる）。③はここで学習
     r = random.Random(42); idx = list(range(len(items))); r.shuffle(idx)
     fold = np.zeros(len(items), int)
@@ -164,8 +164,8 @@ def main(path, outp):
         res["hops"][name] = {h: sel_curve(y[[i for i, it in enumerate(items) if it["num_hops"] == h]],
                                           np.array(s)[[i for i, it in enumerate(items) if it["num_hops"] == h]]) for h in (2, 3, 4)}
     # 主な比べ：⑥対②、⑥対①、⑥対⑤'（AURCは小さいほど良い：差＝相手−⑥、正なら⑥が良い）
-    for other in ["②矛盾を数える", "①AIの自信", "⑤'網なしの簡単な式", "③特徴を足す(LR)", "④確率的に合わせる(DS)"]:
-        ds = [res["folds"][other][f]["AURC"] - res["folds"]["⑥網"][f]["AURC"] for f in range(5)]
+    for other in ["②矛盾を数える", "①AIの自信", "⑤'ネットワークなしの簡単な式", "③特徴を足す(LR)", "④確率的に合わせる(DS)"]:
+        ds = [res["folds"][other][f]["AURC"] - res["folds"]["⑥ネットワーク"][f]["AURC"] for f in range(5)]
         win = sum(d > 0 for d in ds); lose = sum(d < 0 for d in ds); m = float(np.mean(ds))
         verdict = "⑥が良い" if (m >= 0.02 and win >= 4) else ("⑥が悪い" if (m <= -0.02 and lose >= 4) else "同着")
         res["diff"][f"⑥ 対 {other}"] = {"AURC差(相手−⑥)": round(m, 4), "5回中⑥が良い": win, "判定": verdict}
@@ -177,7 +177,7 @@ def main(path, outp):
     if dr:
         out = {}
         for name, f in [("①AIの自信", m1_gemma), ("②矛盾を数える", m2_count), ("④確率的に合わせる(DS)", lambda it, drop=None: m4_ds(it, drop)[0]),
-                        ("⑤'網なしの簡単な式", m5_softmin), ("⑥網", m6_net)]:
+                        ("⑤'ネットワークなしの簡単な式", m5_softmin), ("⑥ネットワーク", m6_net)]:
             a = np.array([f(it) for it in dr]); b = np.array([f(it, it["verdict_drop"]["drop_para"]) for it in dr])
             out[name] = {"自信 抜く前": round(float(np.abs(a - .5).mean()), 4), "自信 抜いた後": round(float(np.abs(b - .5).mean()), 4),
                          "支える答え 抜く前": round(float((a > .5).mean()), 3), "支える答え 抜いた後": round(float((b > .5).mean()), 3)}

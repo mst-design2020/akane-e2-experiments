@@ -9,7 +9,7 @@ def clean(ax):
     for s in ['top','right','left']: ax.spines[s].set_visible(False)
     ax.tick_params(axis='y',length=0); ax.grid(axis='x',color='#e6e4df',lw=0.8); ax.set_axisbelow(True)
 
-# 図1：3つの実験のAURC（網＝青、網なし＝灰）
+# 図1：3つの実験のAURC（ネットワーク＝青、ネットワークなし＝灰）
 panels=[('E4-1 Real network (20% labels used)',[('Gemma confidence',.142,0),('Count violated rules',.053,0),('Features + LR',.009,0),('Small networks',.059,1),('Large network, BP',.062,1),('Large network, p-bit',.080,1)]),
  ('E4-2 Learned rule weights (20% labels used)',[('Gemma confidence',.248,0),('Features + LR',.086,0),('Learned small networks',.107,1),('Learned large network, BP',.382,1),('Large network, p-bit',.382,1),('Cautious network',.079,1)]),
  ('E4-3 No labels at all',[('Gemma confidence',.248,0),('Batch Calibration',.243,0),('Count violated rules',.151,0),('Large network',.157,1),('Cautious network',.168,1),('Small networks',.280,1)])]

@@ -9,7 +9,7 @@ plt.rcParams.update({'font.family':'IPAPGothic','font.size':11,'axes.edgecolor':
 BLUE,ORANGE,TXT='#2a78d6','#eb6834','#0b0b0b'
 import os
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../results/E5/')
-M=[('2_count','矛盾を数える'),('3_trust_net','ルールを全部信じる網'),('4_doubt_net','ルールも疑う網'),('5_learn','特徴を学習で組み合わせる')]
+M=[('2_count','矛盾を数える'),('3_trust_net','ルールを全部信じるネットワーク'),('4_doubt_net','ルールも疑うネットワーク'),('5_learn','特徴を学習で組み合わせる')]
 def loss(f,a,b,key):
     S=json.load(open(D+f))['splits']; return [np.mean([s[a][m][key]-s[b][m][key] for s in S]) for m,_ in M]
 panels=[('分類（WordNet）',loss('E5_results_claude_labels.json','R2_gemma','R1_wordnet','aurc'),loss('E5_results_claude_labels.json','R2_gemma','R1_wordnet','aurc_common')),
