@@ -30,4 +30,4 @@ E14-2 v2 は記事の最初の1文だけを使い、W1 0.063 対 N3 0.063 で有
 - 副：W＝0.069、W1 対 N6 有意差なし、Gemini 0.073 対 0.074 有意差なし。E14-2 v2（最初の1文）の W1 0.063／0.050 とほぼ同じ。
 - 数え（700）：正しい「いいえ」52中 14 が埋まった（v2 は 12）、新しい間違い 4、失った正しい「はい」0。300：30中 11。
 - 残った 38 の見込み（e143_diag.py、事後）：①連鎖は person・human・mammal・organism まで着いているのに、最後の「分類に到達する」1ホップ（例 mammal ⇒ living thing、person ⇒ worker）で NLI が低い（living thing 18件の多く）②補完の上位語の選び違い（mathematician→work、paleontologist→means、psychologist→testing、flea→order、caribou→specie）③正解そのものが微妙（athlete→worker、alcoholic→drink、crustacean→food）。資料の量（1文→段落）は効果の大きな所ではない。
-- 注意：同じ 1,000 問で E14・E14-1・E14-2・E14-3 と4回試した。どれも有意差なしか悪いので、後から選んだ偶然が優位はない。
+- 注意：同じ 1,000 問で E14・E14-1・E14-2・E14-3 と4回試した。どれも有意差なしか悪いので、後から選んだ偶然が優位だったのはない。
