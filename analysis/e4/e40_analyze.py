@@ -23,7 +23,7 @@ def judge(a, b):
 
 
 rows = []
-print("d eps trust | " + " ".join(m.replace("5_pbit_", "pb") for m in M) + " | BP収束 pb詰まり | 焼き | BP対pb1万 BP対学習 BP対自信 | 小網MAE bp pb1万")
+print("d eps trust | " + " ".join(m.replace("5_pbit_", "pb") for m in M) + " | BP収束 pb詰まり | 焼き | BP対pb1万 BP対学習 BP対自信 | 小さなネットワークMAE bp pb1万")
 for k in sorted(by):
     R = by[k]
     au = {m: [x[m]["aurc"] for x in R] for m in M}
@@ -42,5 +42,5 @@ for k in sorted(by):
                      anneal_acc100=ann, judge=j, small_mae=mae, small_bp_conv=sconv,
                      acc100={m: float(np.mean([x[m]["acc"]["1.0"] for x in R])) for m in M}))
     print(k, " ".join(f"{mean[m]:.3f}" for m in M), f"| {conv:.1f} {stuck} | {ann:.3f} |",
-          j["bp_vs_pbit"], j["bp_vs_learn"], j["bp_vs_conf"], f"| {mae['4_bp']:.3f} {mae['5_pbit_10000']:.3f} (小網BP収束{sconv:.2f})")
+          j["bp_vs_pbit"], j["bp_vs_learn"], j["bp_vs_conf"], f"| {mae['4_bp']:.3f} {mae['5_pbit_10000']:.3f} (小さなネットワークBP収束{sconv:.2f})")
 json.dump(rows, open(sys.argv[1].replace(".json", "_analysis.json"), "w"), indent=1, ensure_ascii=False)

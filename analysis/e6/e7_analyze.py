@@ -69,7 +69,7 @@ class Item:
         return f(self.X, DEPTH)
 
     def bp(self, beta, b, eps, iters=40, damp=0.5):
-        """⑦ 網：点＝「この語はCの一種」、点の手がかり＝直接のNLI、つながり＝段（gがCならwもC、強さ ε×段の確かさ）。輪があれば輪のあるBP。"""
+        """⑦ ネットワーク：点＝「この語はCの一種」、点の手がかり＝直接のNLI、つながり＝段（gがCならwもC、強さ ε×段の確かさ）。輪があれば輪のあるBP。"""
         n = len(self.nodes)
         u = beta * lgt(np.clip(self.direct, 1e-4, 1 - 1e-4)) + b
         u = np.where(self.exact, 30.0, u)

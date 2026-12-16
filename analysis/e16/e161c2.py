@@ -1,4 +1,4 @@
-"""参考：網なしの流れ（Gemmaの答え→破る所をTADORIで確かめる）の最後の間違い数と、網＋矛盾の順の最後の間違い数を比べる。e161c.py と同じ引数。"""
+"""参考：ネットワークなしの流れ（Gemmaの答え→破る所をTADORIで確かめる）の最後の間違い数と、ネットワーク＋矛盾の順の最後の間違い数を比べる。e161c.py と同じ引数。"""
 import json, sys, runpy
 import numpy as np
 sys.argv = sys.argv[:5] + ["/dev/null"]

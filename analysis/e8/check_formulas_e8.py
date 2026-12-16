@@ -1,7 +1,7 @@
 """E8 のコードが README「E6〜E8 の計算のしかた」の式どおりかを確かめる。
 python3 check_formulas_e8.py ../../data/E8_chains_nli.json   （CPU で1〜2分）
 1) 一番強い道 s(X)：式どおりに道を全部数え上げて最大を取り、e8_analyze.Item.maxprod と比べる（全部の問い×A〜D）。
-2) 網：点が少ない問いで、式の確率分布を全部の組み合わせで数え上げ、Item.bp（輪のあるBP）と比べる。"""
+2) ネットワーク：点が少ない問いで、式の確率分布を全部の組み合わせで数え上げ、Item.bp（輪のあるBP）と比べる。"""
 import json, sys, os, itertools, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -72,5 +72,5 @@ for it in items:
         (tree if is_tree else loopy).append(d)
     if len(tree) >= 60 and len(loopy) >= 20:
         break
-print(f"2) 網：木の形 {len(tree)} 問でBPと数え上げの最大のずれ {max(tree):.2e}"
+print(f"2) ネットワーク：木の形 {len(tree)} 問でBPと数え上げの最大のずれ {max(tree):.2e}"
       + (f"、輪のある形 {len(loopy)} 問で {max(loopy):.3f}" if loopy else "（輪のある小さな問いはなし）"))

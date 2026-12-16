@@ -1,11 +1,11 @@
-"""E9 の網が README の式どおりかを確かめる。CPU で数秒。
-(1) E9-3 の網（e93.py の bp）、(2) E9〜E9-2 の網（analysis/e4/e42.py の WNet.bp、確かめた主張を固定して使う形）。
+"""E9 のネットワークが README の式どおりかを確かめる。CPU で数秒。
+(1) E9-3 のネットワーク（e93.py の bp）、(2) E9〜E9-2 のネットワーク（analysis/e4/e42.py の WNet.bp、確かめた主張を固定して使う形）。
 使い方: python check_formulas_e9.py
 
-小さな網（分類 3〜7、ルール 1〜7）を 200 個くじで作り、e93.py の bp の答えを、
+小さなネットワーク（分類 3〜7、ルール 1〜7）を 200 個くじで作り、e93.py の bp の答えを、
 全部の組み合わせを数え上げた正確な確率と比べる。
 確かめた主張（固定）は、まわりからの知らせを受け取らず、自分の場だけをルールの相手に送る。
-これは「固定した主張を、ルールごとに場だけを持つ写しに分けた網」を数え上げたものと同じになるので、そう数える。
+これは「固定した主張を、ルールごとに場だけを持つ写しに分けたネットワーク」を数え上げたものと同じになるので、そう数える。
 e93.py はデータを読み込むので、bp の関数だけを取り出して使う。
 """
 import ast, itertools, os
@@ -39,7 +39,7 @@ def exact(U, Wt, Wd, frozen, FA, FB, FT, NC):
 
 
 def has_loop(FA, FB, frozen, NC):
-    """固定した主張を写しに分けたあとの網に、輪があるか"""
+    """固定した主張を写しに分けたあとのネットワークに、輪があるか"""
     edges = [(a, b) for a, b in zip(FA, FB) if not frozen[a] and not frozen[b]]
     if len({tuple(sorted(e)) for e in edges}) < len(edges):
         return True
@@ -77,11 +77,11 @@ for t in range(200):
     loop = has_loop(FA, FB, frozen[0], NC)
     d = float(np.abs(p[free] - ex[free]).max()) if free else 0.0
     worst[loop] = max(worst[loop], d); cnt[loop] += 1
-print("(1) E9-3 の網（e93.py の bp）")
+print("(1) E9-3 のネットワーク（e93.py の bp）")
 print(f"  木の形 {cnt[False]} 個：最大のずれ {worst[False]:.1e}")
 print(f"  輪のある形 {cnt[True]} 個：最大のずれ {worst[True]:.3f}（輪のある確率伝搬は近似）")
 
-# ---- (2) E9〜E9-2：E4-2 の網（WNet）。ルールは「破れる組み合わせ」のとき exp(-W) を掛ける ----
+# ---- (2) E9〜E9-2：E4-2 のネットワーク（WNet）。ルールは「破れる組み合わせ」のとき exp(-W) を掛ける ----
 import sys
 sys.path.insert(0, os.path.join(HERE, '..', 'e4'))
 import e42
@@ -131,6 +131,6 @@ for t in range(200):
             parent[ra] = rb
     d = float(np.abs(p[free] - ex[free]).max()) if free else 0.0
     worst2[loop] = max(worst2[loop], d); cnt2[loop] += 1
-print("(2) E9〜E9-2 の網（e42.WNet.bp、確かめを固定）")
+print("(2) E9〜E9-2 のネットワーク（e42.WNet.bp、確かめを固定）")
 print(f"  木の形 {cnt2[False]} 個：最大のずれ {worst2[False]:.1e}")
 print(f"  輪のある形 {cnt2[True]} 個：最大のずれ {worst2[True]:.3f}（輪のある確率伝搬は近似）")

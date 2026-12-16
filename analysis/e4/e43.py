@@ -1,4 +1,4 @@
-"""E4-3：正解なしで網は効くか。計画: PLAN_E4-3.md（固定）。
+"""E4-3：正解なしでネットワークは効くか。計画: PLAN_E4-3.md（固定）。
 使い方: python3 e43.py e42_data.json <答えのjson|MOCK> <出力json>
 正解(gold)は評価(selective)と、推し量った「本当の割合」との比べだけに使う。
 """
@@ -24,8 +24,8 @@ def bins_of(logit, kind):
 
 def mstep(q, b, kind, prior=None):
     """周辺確率 q から、種類ごとの 本当の割合π と 各段の出る割合 e1,e0 を推し量り、主張ごとの一つ目の値 u を返す。
-    prior(h)：Gemmaの答えを見ない網だけの周辺確率。網があると、π＝qの平均 をそのまま足すと網の押しを二重に数えて
-    暴走する（作り物で確認）ので、網ありの時は「網だけの模型の種類ごとの平均＝qの平均」になる偏り h を合わせる。"""
+    prior(h)：Gemmaの答えを見ないネットワークだけの周辺確率。ネットワークがあると、π＝qの平均 をそのまま足すとネットワークの押しを二重に数えて
+    暴走する（作り物で確認）ので、ネットワークありの時は「ネットワークだけの模型の種類ごとの平均＝qの平均」になる偏り h を合わせる。"""
     u = np.zeros(len(q)); est = {}
     ks = list(np.unique(kind)); h = np.zeros(len(q))
     for k in ks:
@@ -98,10 +98,10 @@ def main():
     # ② 矛盾を数える（W=1, λ=1）
     a = (logit > 0).astype(np.int8)
     P["2_count"] = sig(logit + big.local(a[None, :], 1.0)[0])
-    # ③ 網なしの癖の推し量り
+    # ③ ネットワークなしの癖の推し量り
     P["3_em_nonet"], u3, est3, it3 = em(b, kind, q0, sig)
     info["3_em_nonet"] = dict(pi=est3, **it3)
-    # ④ 大きな網（W=2が主、1・4は参考）
+    # ④ 大きなネットワーク（W=2が主、1・4は参考）
     for W in [2.0, 1.0, 4.0]:
         Wf = np.full(len(factors), W)
         conv = {}
@@ -111,7 +111,7 @@ def main():
         P[name], _, est, it = em(b, kind, q0, inf, prior=Prior(lambda h, Wf=Wf: big.bp(h, Wf, maxit=200)[0]))
         info[name] = dict(pi=est, converged=conv["c"], **it)
         print(name, info[name], round(time.time() - t0), flush=True)
-    # ⑤ 慎重な網：分類どうしの主張は③の値に固定、物の主張だけEM
+    # ⑤ 慎重なネットワーク：分類どうしの主張は③の値に固定、物の主張だけEM
     Wf = np.full(len(factors), 2.0); frozen = kind != "x"; conv = {}
     def inf5(u):
         uu = np.where(frozen, u3, u)
@@ -121,7 +121,7 @@ def main():
     P["5_em_cautious"], _, est5, it5 = em(b, kind, q0, inf5, prior=Prior(prior5))
     info["5_em_cautious"] = dict(pi=est5, converged=conv["c"], **it5)
     print("5", info["5_em_cautious"], round(time.time() - t0), flush=True)
-    # ⑥ 小さな網：写しの周辺確率を元の主張ごとに平均して M-step
+    # ⑥ 小さなネットワーク：写しの周辺確率を元の主張ごとに平均して M-step
     smW = np.full(len(sm_facs), 2.0); conv = {}
     cnt = np.bincount(src, minlength=n)
     def inf6(u):

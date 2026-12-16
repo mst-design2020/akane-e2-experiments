@@ -9,10 +9,10 @@ def clean(ax):
     for s in ['top','right','left']: ax.spines[s].set_visible(False)
     ax.tick_params(axis='y',length=0); ax.grid(axis='x',color='#e6e4df',lw=0.8); ax.set_axisbelow(True)
 
-# 図1：3つの実験のAURC（網＝青、網なし＝灰）
-panels=[('E4-1 本物の網（正解を2割使う）',[('Gemmaの自信',.142,0),('矛盾を数える',.053,0),('特徴＋学習',.009,0),('小さな網',.059,1),('大きな網 BP',.062,1),('大きな網 p-bit方式',.080,1)]),
- ('E4-2 重みを学習した網（正解を2割使う）',[('Gemmaの自信',.248,0),('特徴＋学習',.086,0),('学習した小さな網',.107,1),('学習した大きな網 BP',.382,1),('大きな網 p-bit方式',.382,1),('慎重な網',.079,1)]),
- ('E4-3 正解を使わない',[('Gemmaの自信',.248,0),('癖消し（Batch Cal.）',.243,0),('矛盾を数える',.151,0),('大きな網',.157,1),('慎重な網',.168,1),('小さな網',.280,1)])]
+# 図1：3つの実験のAURC（ネットワーク＝青、ネットワークなし＝灰）
+panels=[('E4-1 本物のネットワーク（正解を2割使う）',[('Gemmaの自信',.142,0),('矛盾を数える',.053,0),('特徴＋学習',.009,0),('小さなネットワーク',.059,1),('大きなネットワーク BP',.062,1),('大きなネットワーク p-bit方式',.080,1)]),
+ ('E4-2 重みを学習したネットワーク（正解を2割使う）',[('Gemmaの自信',.248,0),('特徴＋学習',.086,0),('学習した小さなネットワーク',.107,1),('学習した大きなネットワーク BP',.382,1),('大きなネットワーク p-bit方式',.382,1),('慎重なネットワーク',.079,1)]),
+ ('E4-3 正解を使わない',[('Gemmaの自信',.248,0),('癖消し（Batch Cal.）',.243,0),('矛盾を数える',.151,0),('大きなネットワーク',.157,1),('慎重なネットワーク',.168,1),('小さなネットワーク',.280,1)])]
 fig,axs=plt.subplots(3,1,figsize=(8,9.2),sharex=True)
 for ax,(t,rows) in zip(axs,panels):
     rows=rows[::-1]
@@ -24,7 +24,7 @@ for ax,(t,rows) in zip(axs,panels):
 axs[-1].set_xlabel('AURC（「分からない」と控えたときの誤りの面積、小さいほど良い）')
 axs[-1].set_xlim(0,0.43)
 from matplotlib.patches import Patch
-fig.legend(handles=[Patch(color=BLUE,label='網を使う方法'),Patch(color=GRAY,label='網を使わない方法')],loc='upper right',frameon=False,ncol=2)
+fig.legend(handles=[Patch(color=BLUE,label='ネットワークを使う方法'),Patch(color=GRAY,label='ネットワークを使わない方法')],loc='upper right',frameon=False,ncol=2)
 fig.tight_layout(rect=(0,0,1,0.97)); fig.savefig('fig1_aurc.png',dpi=200)
 
 # 図2：正解表と常識の食い違い（種類ごと）
@@ -43,7 +43,7 @@ ax.legend(handles=[Patch(color=BLUE,label='正解表（WordNet）と常識が一
 fig.tight_layout(); fig.savefig('fig2_labels.png',dpi=200)
 
 # 図3：正解表を替えると順位が変わる
-rows=[('Gemmaの自信',.263,.151),('特徴＋学習',.087,.056),('学習した小さな網',.165,.054),('慎重な網',.099,.039)][::-1]
+rows=[('Gemmaの自信',.263,.151),('特徴＋学習',.087,.056),('学習した小さなネットワーク',.165,.054),('慎重なネットワーク',.099,.039)][::-1]
 fig,ax=plt.subplots(figsize=(8,3.6)); h=0.36
 for i,(n,w,c) in enumerate(rows):
     ax.barh(i+h/2,w,height=h,color=GRAY); ax.barh(i-h/2,c,height=h,color=BLUE)

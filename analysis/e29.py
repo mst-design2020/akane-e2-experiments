@@ -25,7 +25,7 @@ if NOTRANS: g["TRANS"] = []          # 人が書いたつながりのルール�
 bpw, LOGIT, GOLD, DUMMY = g["bpw"], g["LOGIT"], g["GOLD"], g["DUMMY"]
 CITY = g["CITY"]; ucities = sorted(set(c for c in CITY if c))
 from sklearn.metrics import roc_auc_score
-def fixed_bp(hard):          # 疑わない網（ルールを固定で信じる）
+def fixed_bp(hard):          # 疑わないネットワーク（ルールを固定で信じる）
     rng = np.random.default_rng(SPLIT)
     calc = set(rng.choice(ucities, int(round(0.2*len(ucities))), replace=False))
     cal = np.array([i for i in range(DUMMY) if CITY[i] in calc]); test = np.array([i for i in range(DUMMY) if CITY[i] not in calc])

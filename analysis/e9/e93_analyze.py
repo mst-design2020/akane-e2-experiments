@@ -14,9 +14,9 @@ M = ['A', 'K', 'C', 'Cpp', 'D', 'Fpp']
 def verdict(mine, opp):
     rel = (opp - mine) / opp
     if (rel >= 0.2).sum() >= 4:
-        return '網が上'
+        return 'ネットワークが上'
     if (rel <= -0.2).sum() >= 4:
-        return '網が下'
+        return 'ネットワークが下'
     return '同着'
 
 
@@ -38,7 +38,7 @@ for key in sorted(g):
     out[f'{key[0]}|{key[1]}'] = row
     print(key, row.get('aurc_main'), row.get('aurc_main_judge'), '| all', row.get('aurc_all'), row.get('aurc_all_judge', {}).get('D_vs_best'), row.get('aurc_all_judge', {}).get('Fpp_vs_Cpp'))
 main = [out.get(f'{b}|net', {}).get('aurc_main_judge', {}) for b in (0.02, 0.05, 0.1)]
-wins = sum(1 for j in main if j.get('D_vs_best') == '網が上' or j.get('Fpp_vs_Cpp') == '網が上')
-out['_verdict'] = dict(net_wins_of_3=wins, result='網の勝ちが残った' if wins >= 2 else '網の勝ちは残らず')
+wins = sum(1 for j in main if j.get('D_vs_best') == 'ネットワークが上' or j.get('Fpp_vs_Cpp') == 'ネットワークが上')
+out['_verdict'] = dict(net_wins_of_3=wins, result='ネットワークの勝ちが残った' if wins >= 2 else 'ネットワークの勝ちは残らず')
 print(out['_verdict'])
 json.dump(out, open(os.path.join(HERE, '..', '..', 'results', 'E9', 'E93_analysis.json'), 'w'), ensure_ascii=False, indent=1)

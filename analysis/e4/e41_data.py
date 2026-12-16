@@ -1,4 +1,4 @@
-"""E4-1 データ作り：WordNet の物と分類から、Gemmaに聞く はい/いいえ の主張と、網のルールを作る。
+"""E4-1 データ作り：WordNet の物と分類から、Gemmaに聞く はい/いいえ の主張と、ネットワークのルールを作る。
 使い方: NLTK_DATA=<wordnetの場所> python3 -I e41_data.py  → e41_data.json
 """
 import json, random, itertools, collections

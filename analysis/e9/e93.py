@@ -1,5 +1,5 @@
-"""E9-3：候補を選ばない 1,681語×46分類（77,326主張）で、網と強い学習を比べ直す。計画: PLAN_E9-3.md（固定）
-網のルールは Gemma の答えだけ（「一種」はい・「両立しない」はい）。WordNet の階層は網にも学習にも入れない。
+"""E9-3：候補を選ばない 1,681語×46分類（77,326主張）で、ネットワークと強い学習を比べ直す。計画: PLAN_E9-3.md（固定）
+ネットワークのルールは Gemma の答えだけ（「一種」はい・「両立しない」はい）。WordNet の階層はネットワークにも学習にも入れない。
 使い方: python3 e93.py [quick]   環境変数 E93_SPLITS=0,1,...  → E93_results(_sN).json
 一覧なしの辞書の確かめ（2026-11-11、plans/E9n_nolist_recheck.md）: E93_CHECKER=../../data/E9n_checker_scores.json
 """
@@ -62,7 +62,7 @@ S_E = np.array([eix[s['ent']] for s in SL]); S_J = np.array([jix[s['cat']] for s
 
 
 def bp(U, Wt, Wd, frozen, maxit=100, damp=0.5, tol=1e-5):
-    """物ごとの網（ペアのルール）。U: 物×分類の場、frozen: 動かさない主張。返り値 P(本当)"""
+    """物ごとのネットワーク（ペアのルール）。U: 物×分類の場、frozen: 動かさない主張。返り値 P(本当)"""
     W = np.where(FT == 0, Wt, Wd); c = 1.0 - np.exp(-W)
     ra = np.zeros((NE, NF)); rb = np.zeros((NE, NF))
     fz = frozen.astype(float)
@@ -180,11 +180,11 @@ for sp in SPL:
             gb = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, random_state=sp).fit(Fm[mtr], Y.ravel()[mtr])
             P['Cpp'] = gb.predict_proba(Fm)[:, 1].reshape(NE, NC)
             ansU = np.where(C == 1, LCHK, -LCHK)
-            # D：網
+            # D：ネットワーク
             U = lam * X + b0; U = np.where(checked, ansU, U)
             cD = {m: bp(U, m * Wt, m * Wd, checked) for m in WMUL}
             bm = min(WMUL, key=lambda m: aurc(cD[m], mt)); P['D'] = cD[bm]; res['W_D'] = bm
-            # F++：木の学習の答えを網で仕上げ
+            # F++：木の学習の答えをネットワークで仕上げ
             zG = np.log(np.clip(P['Cpp'], 1e-4, 1 - 1e-4) / np.clip(1 - P['Cpp'], 1e-4, 1))
             UG = np.where(checked, ansU, zG)
             cG = {m: bp(UG, m * Wt, m * Wd, checked) for m in WMUL}

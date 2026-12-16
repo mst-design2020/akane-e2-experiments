@@ -4,7 +4,7 @@
 
 English | [日本語](README_ja.md)
 
-**What this is:** experiments that keep a small language model (Gemma-2 2B) as the "mouth" and check its answers with parts placed outside it: rules, belief propagation (BP), retrieved evidence, dictionary definitions and a small NLI model. Each plan was fixed before its results, and ties and losses are reported as well.
+**What this is:** experiments that keep a small language model (Gemma-2 2B) as the answer generator and check its answers with parts placed outside it: rules, belief propagation (BP), retrieved evidence, dictionary definitions and a small NLI model. Each plan was fixed before its results, and ties and losses are reported as well.
 
 **New here? In three lines.** Small AI models often answer "Is X a kind of Y?" wrongly and with confidence. We tried many ways to check such answers from outside the model; the one that kept working, **TADORI**, follows dictionary definitions step by step and lets the small model do only one easy job on the way (pick which meaning of a word is meant). It helps most where the dictionary does not state the answer directly, and it does not help everywhere; every result below says where it worked and where it did not. Terms are explained in [Terms used here](#terms-used-here).
 
@@ -19,7 +19,7 @@ English | [日本語](README_ja.md)
 - **Filling the chain's dead ends with outside sentences did not help (E14).** Generic sentences (GenericsKB) fill most of the gaps but add more wrong answers than they fix (0.063 → 0.140); Wikipedia is clean but fills too few (a tie). Most remaining misses fail at the chain's last step, the judgement "is this a kind of C". Letting Gemma make that judgement, even with every definition on the path shown, is worse than the current NLI (E15: 0.060 → 0.109).
 - **Against people's labels, rare words and other small models (E17 to E20).** Against human ratings (HyperLex) and a human-made list (BLESS), TADORI did not beat a small model whose threshold was tuned well (E17 worse, E18 a tie). On rare words, simply showing the dictionary definition does most of the work (E19). On common words whose first three definitions do not name the category, adding the chain to the definition helps for all three small models tested (Gemma-2 2B, Qwen2.5 3B, Phi-3.5 mini: +0.07 to +0.11 balanced accuracy under every set of labels; +0.03 to +0.12 when the thresholds are tuned on other words, 73 of 75 checks pass). It does not carry over to all words, rare words, or SemEval-2018 Task 9 turned into yes/no pairs (E20). A learned combination is no better than a simple "or" (E20-1). [Details](#e17-to-e20-testing-tadori-on-human-labels-rare-words-and-other-small-models-2026-11-14)
 - **Showing sentences that state the answer helps on part-whole questions (E10)**, whether they come from GenericsKB (0.068 → 0.039) or Gemma writes them itself (0.044, a tie).
-- **The network (BP) did not become the main part.** BP that also doubts the model's rules beat counting violations in taxonomy and disease tests (E2-6, E2-8), but it did not beat a strong learner where labeled data existed (E3, E4, E9), and with no labels at all a plain average of five signals was as good or better (E13). The p-bit method and BP never differed in accuracy (E4, E13). Using the network's wobble to choose which answers TADORI checks looked better under WordNet labels but not under common-sense labels (E16).
+- **The network (BP) did not become the main part.** BP that also doubts the model's rules beat counting violations in taxonomy and disease tests (E2-6, E2-8), but it did not beat a strong learner where labeled data existed (E3, E4, E9), and with no labels at all a plain average of five signals was as good or better (E13). The p-bit method and BP never differed in accuracy (E4, E13). Using the network's fluctuations to choose which answers TADORI checks looked better under WordNet labels but not under common-sense labels (E16).
 
 Ties and losses are reported in every section. Two corrections (2026-11-11) changed earlier numbers; they are listed in [Corrections](#corrections-2026-11-11). A check of every experiment for settings chosen on the scored items is in [this check](#check-were-settings-chosen-on-the-same-data-they-were-scored-on-2026-11-14).
 
@@ -150,7 +150,7 @@ All formulas and their code locations are in [E6–E8: how the computation works
 
 ## AKANE Architecture in short
 
-The idea is to use a language model as the "mouth" and to place the checking outside the model. The model answers first. Then an outside system checks whether the answers are consistent with a large memory and with rules. In the long run, we want to hand this checking computation to physical parts such as p-bits (probabilistic bits that flip between 0 and 1).
+The idea is to use a language model as the answer generator and to place the checking outside the model. The model answers first. Then an outside system checks whether the answers are consistent with a large memory and with rules. In the long run, we want to hand this checking computation to physical parts such as p-bits (probabilistic bits that flip between 0 and 1).
 The experiments here test the smallest version of that outside checker. **They study components of AKANE; they do not test the whole architecture** (see [What is and is not shown](#what-is-and-is-not-shown)). More about the overall research: https://mst-design.jp/research/ (Japanese)
 
 ## What is and is not shown
@@ -177,7 +177,7 @@ The experiments here test the smallest version of that outside checker. **They s
 - Against BTProp: with the original links BTProp is better or tied, and with links from real models our rule-doubting BP is never better (E2-10 to E2-12).
 - A large loopy network collapses, and a cautious one only ties features + learner (E4). The network loses to a gradient-boosting learner (E9-3) and, with no labels, ties a plain average (E13).
 - Deeper chains, box embeddings alone, and filling dead ends with outside sentences all tie or are worse (E11-2, E14). Letting Gemma judge the chain's last step is worse, and letting it choose the parent word changes nothing (E15).
-- Sending the claims where the sampled network wobbles from conflicting rules to TADORI beats a tree learner only under WordNet labels; under common-sense labels it wins only at a 1% budget, and it loses on disease and geography (E16).
+- Sending the claims where the sampled network fluctuates because of conflicting rules to TADORI beats a tree learner only under WordNet labels; under common-sense labels it wins only at a 1% budget, and it loses on disease and geography (E16).
 - E10's "it works on other questions" did not repeat on new items chosen by rule (E10-1).
 - Against human ratings (HyperLex) TADORI is worse than 2B alone, and on BLESS its veto ties (E17, E18). Over all words, on rare words and on SemEval-2018, adding the chain to the definition cannot be claimed (E20); a learned combination ties the simple "or" (E20-1).
 - The 2026-11-11 audit (a stronger learner, no hand-written lists) removed some numbers and some "clearly better" claims ([Corrections](#corrections-2026-11-11)).
@@ -403,12 +403,12 @@ Rule: a difference of at least 20% of the other value in at least 4 of 5 (E10 se
 | E14-3 | Wikipedia's whole lead (10 sentences) | 0.067 vs 0.063 (difference +0.004, 95% interval −0.008 to +0.015; 300: 0.049 vs 0.056): tie; fills 14 of 52 | `plans/E14-3_wikipedia_lead.md` |
 | E15 | Gemma judges the chain's last step with the whole path of definitions shown / Gemma picks the parent word (checked on 600 "is a type of" items) | Last step: 0.109 vs 0.060, worse (difference −0.049, 95% interval −0.071 to −0.029); ties the unrelated-path control (0.102). Parent word: 0.062 vs 0.060, no change | `plans/E15_last_step.md` |
 
-### Stage 6: looking for a use of the p-bit's wobble (E16)
+### Stage 6: looking for a use of the p-bit's sampling fluctuations (E16)
 
 | Exp. | What | Main result | Plan and results |
 |---|---|---|---|
 | E16-0 | Is Gemma weaker on reversed "is a type of" questions (a precondition for a reversal-curse network)? | No: forward 0.849 vs reverse 0.882 on the hard set; direction stopped | `plans/E16-0_reverse_questions.md` |
-| E16-1 | Sample a rule network (Gibbs, as a p-bit would), read whether a claim wobbles from conflict or from ignorance, and send conflict cases to TADORI | Scored by WordNet, conflict order fixes more errors than the tree learner (5% budget: 960 vs 792). Re-scored by common sense on the claims where the two differ, it wins only at a 1% budget and loses at 2.5% and 5%. Mean-field gives the same readout, so nothing here needs a p-bit | `plans/E16-1_wobble_routing.md` |
+| E16-1 | Sample a rule network (Gibbs, as a p-bit would), read whether a claim fluctuates because of conflict or from ignorance, and send conflict cases to TADORI | Scored by WordNet, conflict order fixes more errors than the tree learner (5% budget: 960 vs 792). Re-scored by common sense on the claims where the two differ, it wins only at a 1% budget and loses at 2.5% and 5%. Mean-field gives the same readout, so nothing here needs a p-bit | `plans/E16-1_wobble_routing.md` |
 | E16-2 | The same on disease and geography | Conflict order loses to every other selection, 0/5 at every budget | `plans/E16-2_disease_geography.md` |
 
 ### Stage 7: people's labels, rare words, other small models (E17 to E20-1)
@@ -503,7 +503,7 @@ E5 asks how much it costs, when answers are corrected with rules, that the rules
 
 Setup: no new model queries. The E4-2 answers, candidates and network are reused (`analysis/e5/e5.py`, CPU, under a minute); only the rules (category-pair is-a claims, 2,044 in the network, and disjointness claims, 968) are swapped. Gemma's is-a rules: 144 "yes", of which 48 are right by WordNet (102 disagreements in total); disjointness: 928 "yes", 56 disagreements. Rule sets: none; WordNet; Gemma's; Gemma's with 20/50/80% of its errors fixed; only is-a errors fixed; only disjointness errors fixed; only the stronger half of Gemma's "yes" rules. Methods: counting violated rules, a network that trusts the rules (category claims held at the rule's yes/no, as the cautious network in E4-2), a network that doubts the rules (held at Gemma's own probability), features + logistic regression. Scored with WordNet (all test noun claims) and with common-sense labels (the 700 re-judged items of E4-2, test nouns only).
 
-| Rules | Count | Trust net | Doubt net | Features + LR | Trust net, common sense | Features + LR, common sense |
+| Rules | Count | Trust network | Doubt network | Features + LR | Trust network, common sense | Features + LR, common sense |
 |---|---|---|---|---|---|---|
 | None | 0.248 | 0.251 | 0.251 | 0.194 | 0.154 | 0.107 |
 | WordNet | 0.128 | 0.056 | 0.056 | 0.043 | 0.046 | 0.051 |
@@ -524,7 +524,7 @@ Setup: no new model queries. The E4-2 answers, candidates and network are reused
 
 **E5-2, a second domain: disease classes** (`plans/E5-2_disease.md`, `analysis/e5/e52.py`). Geography was not usable (Gemma's geography rules were 99% correct in E2-7), so we reused the E2-8 disease data: 3,304 disease claims, 527 chaining rules (always kept), and 231 label pairs. Gemma's "these two never hold together" rules agree with the Human Disease Ontology (DOID) on 83.5% of pairs (10 over-claimed, 28 missed). Same rule swaps and methods as E5, the same network code, and a common-sense sample of 702 items (all 324 claims where Gemma and DOID disagree, 300 agreeing claims, the 38 disagreeing pairs and 40 agreeing pairs), judged by Claude before seeing the results and then by Gemini.
 
-| Rules | Count | Trust net | Doubt net | Features + LR | Trust net, common sense | Doubt net, common sense |
+| Rules | Count | Trust network | Doubt network | Features + LR | Trust network, common sense | Doubt network, common sense |
 |---|---|---|---|---|---|---|
 | None | 0.046 | 0.047 | 0.047 | 0.027 | 0.253 | 0.253 |
 | DOID | 0.036 | 0.031 | 0.031 | 0.024 | 0.202 | 0.202 |
@@ -1381,14 +1381,14 @@ Notation as in [E6 to E8: how the computation works](#e6e8-how-the-computation-w
 
 E15 has no network either, so the check is that rerunning the analysis from the published files reproduces the saved output (`results/E15/E15_analysis.json`) exactly.
 
-## E16: Can the p-bit's wobble choose what TADORI checks? (2026-11-13)
+## E16: Can the p-bit's sampling fluctuations choose what TADORI checks? (2026-11-13)
 
 A short record of a direction that did not work, kept so it is not tried again unknowingly. Prior work: `plans/E16_prior_work.md` (closest: Knowledge-driven Active Learning, Ciravegna et al. 2023, which queries the samples that break domain rules most and helps only when there are many rules).
 
-- **Idea.** A p-bit network samples answers; besides the average, one can read whether a claim wobbles because its evidence is weak ("ignorance") or because rules pull it both ways ("conflict": the sum of absolute pulls minus the absolute net pull). Send the conflict cases to TADORI, the outside dictionary check.
+- **Idea.** A p-bit network samples answers; besides the average, one can read whether a claim fluctuates because its evidence is weak ("ignorance") or because rules pull it both ways ("conflict": the sum of absolute pulls minus the absolute net pull). Send the conflict cases to TADORI, the outside dictionary check.
 - **E16-1 (E4-2's 77,326 "is a type of" claims, 5 seeds, rules fixed before each step).** Conflict cases are wrong about twice as often as ignorance cases (54% vs 23%). With a check budget of 1/2.5/5% of the claims, conflict order fixed 398/730/960 WordNet-scored errors, versus 353/643/792 for a tree learner and about 0 for counting rule violations. **But** when the 1,756 claims that only one of the two orders changed were labelled blind by common sense (Claude, one labeller), conflict order won only at 1% (+45, 95% interval +25 to +65) and lost at 2.5% (−68, −106 to −32) and 5% (−60, −110 to −10): the WordNet win came mostly from WordNet's narrow labels. The readout is identical with mean-field marginals, so it is not p-bit specific.
 - **E16-2 (E10-1's disease and geography items).** Conflict order lost to every other selection at every budget. TADORI covers only 28% and 34% of these claims, and the rule networks are thin.
-- **Still shown:** where TADORI changes the network's answer, common sense agrees with TADORI most of the time (at 1%: net +221 of 245 changes). **Not shown:** any task where the p-bit's wobble beats an ordinary learner.
+- **Still shown:** where TADORI changes the network's answer, common sense agrees with TADORI most of the time (at 1%: net +221 of 245 changes). **Not shown:** any task where the p-bit's sampling fluctuations beats an ordinary learner.
 - Code `analysis/e16/` (inputs: `analysis/e4/e42_data.json` built as in E4, `data/E4-2_answers_gemma-2-2b-it.json`, `data/E9n_checker_scores.json`, `analysis/e5/labels/sample_labeled.json`; E16-2 also needs `data/E10/E10-1/` and the Disease Ontology file of 2026-10-29), outputs `results/E16/`, common-sense labels `results/E16/common_sense/`, E16-0 notebook `colab/E16-0_reverse_questions.ipynb` and its output `data/E16/`. No word lists; geography's only rule is that UN subregions do not overlap.
 
 ## E17 to E20: Testing TADORI on human labels, rare words and other small models (2026-11-14)

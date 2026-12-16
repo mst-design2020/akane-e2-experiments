@@ -1,4 +1,4 @@
-"""E4-1 網の計算と比べ。計画: PLAN_E4-1.md（固定の節）。
+"""E4-1 ネットワークの計算と比べ。計画: PLAN_E4-1.md（固定の節）。
 使い方: python3 e41.py e41_data.json <答えのjson|MOCK> <出力json>
 答えのjson: {"stmt": [...], "logit": [...]}（Colab E4-1 ノートの出力）
 """
@@ -20,7 +20,7 @@ def sig(x):
 
 
 class Net:
-    """2値の主張と「1つの悪い組み合わせだけ罰する」ルールの網。"""
+    """2値の主張と「1つの悪い組み合わせだけ罰する」ルールのネットワーク。"""
     def __init__(self, n, factors):
         self.n = n
         F = len(factors)
@@ -142,7 +142,7 @@ def selective(p, y):
 
 
 def small_nets(D):
-    """物ごとの小さな網：分類どうしの主張を物ごとに写す。戻り値: Net, 写し→元の主張"""
+    """物ごとの小さなネットワーク：分類どうしの主張を物ごとに写す。戻り値: Net, 写し→元の主張"""
     claims = D["claims"]
     ent_of_x = {}
     for w, ids in D["ent_claims"].items():
@@ -242,13 +242,13 @@ def main():
         feat[:, 5] = csum / np.maximum(ccnt, 1)
         clf = LogisticRegression(max_iter=2000).fit(feat[xt], y[xt])
         res["3_learn"] = selective(clf.predict_proba(feat[xe])[:, 1], y[xe])
-        # ④ 小さな網
+        # ④ 小さなネットワーク
         if best not in bp_small:
             bp_small[best] = sm.bp(lam * logit[src], W)
         ps = bp_small[best][0]
         p4 = np.array([ps[xmap[i]] for i in xe])
         res["4_small_bp"] = selective(p4, y[xe]); res["4_small_bp"]["converged"] = bp_small[best][1]
-        # ⑤ 大きな網 BP
+        # ⑤ 大きなネットワーク BP
         p5, conv, its = bp_big[best]
         res["5_big_bp"] = selective(p5[xe], y[xe]); res["5_big_bp"]["converged"] = conv; res["5_big_bp"]["iters"] = its
         res["5_big_bp_c"] = selective(p5[kind == "c"], y[kind == "c"])

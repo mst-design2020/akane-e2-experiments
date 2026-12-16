@@ -71,13 +71,13 @@ def main():
             o = logit[ids[ids != i]]; f34[i] = o.max(), o.mean()
     trans_first = [(v[0], v[1]) for t, v in factors if t == "trans"]
     tf_x = np.array([a for a, _ in trans_first]); tf_c = np.array([c for _, c in trans_first])
-    # ルールの外れの数（網の中の分類どうしの主張）
+    # ルールの外れの数（ネットワークの中の分類どうしの主張）
     rs = {}
     for k in ["c", "d"]:
         m = kind == k; g = logit[m] > 0
         rs[k] = dict(n=int(m.sum()), gemma_yes=int(g.sum()), yes_correct=int((g & y[m]).sum()),
                      no_wrong=int((~g & y[m]).sum()), errors=int((g != y[m]).sum()))
-    print("網", n, "主張", len(factors), "ルール", rs, flush=True)
+    print("ネットワーク", n, "主張", len(factors), "ルール", rs, flush=True)
     t0 = time.time(); out = dict(rules=rs, splits=[])
     for sp in SPLITS:
         r = np.random.default_rng(1000 + sp)
