@@ -10,6 +10,8 @@ English | [日本語](README_ja.md)
 
 **For researchers:** the method that remained, TADORI, is summarised in one section (definition, procedure, what was and was not shown, what was dropped): [TADORI (summary for researchers)](#tadori-summary-for-researchers).
 
+**Related repository.** The experiments in which a p-bit-inspired network learns and plans (world model and planning, the other part of AKANE) are in [pbit-local-world-model](https://github.com/mst-design2020/pbit-local-world-model), with an English technical report on its later follow-ups.
+
 **Main findings so far** (mostly one small model, Gemma-2 2B, with two more small models in E20; English; mostly one domain; see [Limitations](#limitations)):
 
 - **A small model is a poor judge but a good helper.** Gemma-2 2B is often confidently wrong on "X is a type of Y". Checking its answer against dictionary definitions with an NLI model cuts the error measure (AURC, lower is better) from 0.154 to 0.070 (E6).
